@@ -1,160 +1,467 @@
 
 
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Games Is All I Need</title>
+
 <style>
+
 *{box-sizing:border-box}
+
 body{margin:0;background:#080d1c;color:white;font-family:Arial,sans-serif}
-header{padding:22px 16px 12px;text-align:center;background:linear-gradient(140deg,#101c3b,#090d1c)}
-.logo{font-size:27px;font-weight:900;letter-spacing:1px}
-.logo span{color:#55c8ff}
-.sub{color:#9aaac8;font-size:12px;margin-top:6px}
-main{max-width:1100px;margin:auto;padding:16px}
-.search{width:100%;padding:15px;border-radius:12px;border:1px solid #263a62;background:#111b32;color:white;font-size:16px;outline:none}
-.filters{display:flex;gap:8px;overflow-x:auto;padding:14px 0}
-.filters button{white-space:nowrap;border:1px solid #30466e;background:#111b32;color:#dce8ff;padding:9px 14px;border-radius:20px}
-.filters button.active{background:#2479d5;border-color:#2479d5;color:white}
-h2{font-size:18px;margin:12px 0}
+
+header{padding:20px;text-align:center;background:linear-gradient(140deg,#101c3b,#090d1c)}
+
+.logo{font-size:26px;font-weight:900}.logo span{color:#55c8ff}
+
+nav{display:flex;gap:8px;padding:12px;overflow-x:auto;background:#10182b;position:sticky;top:0;z-index:5}
+
+nav button,.filter{border:1px solid #30466e;background:#18243c;color:white;padding:11px 15px;border-radius:10px;white-space:nowrap}
+
+nav button.active,.filter.active{background:#2479d5}
+
+main{max-width:1100px;margin:auto;padding:15px}
+
+.page{display:none}.page.active{display:block}
+
+h2{font-size:21px}
+
+input,textarea{width:100%;padding:14px;border:1px solid #30466e;background:#111b32;color:white;border-radius:10px;font-size:16px}
+
+.filters{display:flex;gap:7px;overflow-x:auto;padding:12px 0}
+
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.game{background:#111a2e;border:1px solid #1e3153;border-radius:13px;overflow:hidden;min-width:0}
-.cover{height:112px;display:flex;align-items:center;justify-content:center;font-size:48px;background:linear-gradient(135deg,#163c70,#422b70)}
-.game:nth-child(4n+2) .cover{background:linear-gradient(135deg,#174f59,#26366e)}
-.game:nth-child(4n+3) .cover{background:linear-gradient(135deg,#5b2e50,#252e62)}
-.game:nth-child(4n+4) .cover{background:linear-gradient(135deg,#51421e,#234c60)}
-.info{padding:10px}
-.name{font-size:13px;font-weight:bold;min-height:32px;line-height:1.3}
-.category{font-size:10px;color:#91a8ce;margin:5px 0 9px}
-.play{display:block;text-align:center;text-decoration:none;background:#2479d5;color:white;padding:9px;border-radius:8px;font-size:12px;font-weight:bold}
-.count{color:#9aaccb;font-size:12px;margin:10px 0 16px}
-footer{text-align:center;color:#7183a6;font-size:11px;padding:28px 10px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.cover{height:145px}}
+
+.game,.panel{background:#111a2e;border:1px solid #263958;border-radius:13px;overflow:hidden}
+
+.cover{height:105px;display:grid;place-items:center;font-size:43px;background:linear-gradient(135deg,#163c70,#422b70)}
+
+.info{padding:10px}.name{font-weight:bold;font-size:13px;min-height:33px}
+
+.category{color:#9aaccb;font-size:11px;margin:6px 0}
+
+a.play,button.action{display:block;text-align:center;text-decoration:none;background:#2479d5;color:white;border:0;padding:11px;border-radius:8px;font-weight:bold;width:100%;cursor:pointer}
+
+.panel{padding:15px;margin:12px 0}
+
+.links{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+
+.links a{padding:17px;background:#172540;border:1px solid #30466e;border-radius:10px;color:#d9eaff;text-decoration:none;text-align:center}
+
+#player{display:none}
+
+#player iframe{width:100%;height:55vh;border:0;border-radius:12px;background:#000}
+
+.small{font-size:12px;color:#9aaccb}
+
+#chat{height:240px;overflow:auto;background:#0c1426;padding:12px;border-radius:10px;margin:12px 0}
+
+.message{padding:10px;margin:7px 0;background:#192943;border-radius:9px}
+
+footer{text-align:center;padding:25px;color:#7789a9;font-size:12px}
+
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}.cover{height:140px}}
+
 </style>
+
 </head>
+
 <body>
+
 <header>
+
  <div class="logo">GAMES<span>ISALLINEED</span></div>
- <div class="sub">ALL YOUR GAMES IN ONE PLACE</div>
+
+ <div class="small">GAMES · AI · MOVIES · CLOUD GAMING</div>
+
 </header>
+
+<nav id="nav">
+
+ <button class="active" data-page="games">🎮 Games</button>
+
+ <button data-page="ai">🤖 AI Helper</button>
+
+ <button data-page="proxy">🌐 Web Links</button>
+
+ <button data-page="movies">🎬 Movies</button>
+
+ <button data-page="cloud">☁️ Cloud Gaming</button>
+
+</nav>
+
 <main>
- <input id="search" class="search" placeholder="🔎 Search for a game..." autocomplete="off">
- <div class="filters" id="filters">
-  <button class="active" data-cat="All">All</button>
-  <button data-cat="Action">Action</button>
-  <button data-cat="Racing">Racing</button>
-  <button data-cat="Roblox">Roblox</button>
-  <button data-cat="Puzzle">Puzzle</button>
-  <button data-cat="IO">.IO</button>
-  <button data-cat="Sports">Sports</button>
-  <button data-cat="Simulation">Simulation</button>
-  <button data-cat="Other">Other</button>
- </div>
+
+<section class="page active" id="games">
+
  <h2>🎮 Game Library</h2>
- <div class="count" id="count"></div>
- <div class="grid" id="games"></div>
+
+ <input id="search" placeholder="🔎 Search for a game...">
+
+ <div class="filters" id="filters">
+
+  <button class="filter active" data-cat="All">All</button>
+
+  <button class="filter" data-cat="Action">Action</button>
+
+  <button class="filter" data-cat="Racing">Racing</button>
+
+  <button class="filter" data-cat="Roblox">Roblox</button>
+
+  <button class="filter" data-cat="Puzzle">Puzzle</button>
+
+  <button class="filter" data-cat="IO">.IO</button>
+
+  <button class="filter" data-cat="Sports">Sports</button>
+
+  <button class="filter" data-cat="Simulation">Simulation</button>
+
+  <button class="filter" data-cat="Other">Other</button>
+
+ </div>
+
+ <p class="small" id="count"></p>
+
+ <div class="grid" id="gameGrid"></div>
+
+ <div class="panel" id="player">
+
+  <h2 id="playing">Game Player</h2>
+
+  <button class="action" onclick="closeGame()">✖ Close Game</button>
+
+  <p class="small" id="embedNote">If the game does not load, use its official play page.</p>
+
+  <iframe id="gameFrame" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+
+  <a id="externalGame" class="play" target="_blank" rel="noopener">Open official game page</a>
+
+ </div>
+
+</section>
+
+<section class="page" id="ai">
+
+ <h2>🤖 AI Game Helper</h2>
+
+ <div class="panel">
+
+  <p>Ask for game recommendations, tips, or help finding a game.</p>
+
+  <div id="chat">
+
+   <div class="message">👋 Hey! I'm your Games Is All I Need helper. Ask me about games!</div>
+
+  </div>
+
+  <input id="question" placeholder="Ask me something...">
+
+  <br><br>
+
+  <button class="action" onclick="askAI()">Send message</button>
+
+  <p class="small">This is a built-in demo helper, not a live AI service.</p>
+
+ </div>
+
+</section>
+
+<section class="page" id="proxy">
+
+ <h2>🌐 Web Links</h2>
+
+ <div class="panel">
+
+  <p>Quick links to websites and web tools.</p>
+
+  <input id="webAddress" placeholder="Enter a website address">
+
+  <br><br>
+
+  <button class="action" onclick="openWebsite()">Open website</button>
+
+  <p class="small">This is a link launcher, not a proxy. It cannot bypass school or network restrictions.</p>
+
+ </div>
+
+ <div class="links">
+
+  <a href="https://www.google.com" target="_blank">Google</a>
+
+  <a href="https://www.bing.com" target="_blank">Bing</a>
+
+  <a href="https://www.wikipedia.org" target="_blank">Wikipedia</a>
+
+  <a href="https://www.duckduckgo.com" target="_blank">DuckDuckGo</a>
+
+ </div>
+
+</section>
+
+<section class="page" id="movies">
+
+ <h2>🎬 Movie Center</h2>
+
+ <div class="panel">
+
+  <p>Search movies, watch trailers, and discover where films are available.</p>
+
+  <input id="movieSearch" placeholder="Search a movie...">
+
+  <br><br>
+
+  <button class="action" onclick="findMovie()">Find movie</button>
+
+ </div>
+
+ <div class="links">
+
+  <a href="https://www.justwatch.com/us" target="_blank">🍿 JustWatch</a>
+
+  <a href="https://www.imdb.com" target="_blank">⭐ IMDb</a>
+
+  <a href="https://www.youtube.com" target="_blank">▶ Trailers</a>
+
+  <a href="https://www.rottentomatoes.com" target="_blank">🍅 Rotten Tomatoes</a>
+
+ </div>
+
+</section>
+
+<section class="page" id="cloud">
+
+ <h2>☁️ Cloud Gaming</h2>
+
+ <p class="small">Play games streamed from powerful computers. Availability and subscriptions vary.</p>
+
+ <div class="links">
+
+  <a href="https://www.xbox.com/play" target="_blank">🎮 Xbox Cloud Gaming</a>
+
+  <a href="https://play.geforcenow.com" target="_blank">⚡ GeForce NOW</a>
+
+  <a href="https://www.amazon.com/luna" target="_blank">☁️ Amazon Luna</a>
+
+  <a href="https://www.now.gg" target="_blank">📱 now.gg</a>
+
+ </div>
+
+ <div class="panel">
+
+  <p>Cloud gaming may require an account, supported device, subscription, or fast internet connection.</p>
+
+ </div>
+
+</section>
+
 </main>
-<footer>GAMESISALLINEED · Game links open their available play pages.</footer>
+
+<footer>GAMESISALLINEED · Your gaming hub</footer>
+
 <script>
+
 const titles = [
-"Rally Racer Dirt","RIVALS","Dandy’s World ALPHA","The Strongest Battlegrounds",
-"99 Nights in the Forest","Avatar World: City Life","World Guessr","Ink Game",
-"Little Alchemy 2","Adopt Me","Gacha Life 2","Brookhaven","bloxd.io",
-"Gacha Club","Blox Fruits","Gacha Life","Rocket Bot Royale","Solitaire Social",
-"Impostor Rescue","Indian Bikes Driving 3D","Rumble Club","Escape Lockdown",
-"Comfy Girl","Smash Karts","Idle Prison Empire Tycoon","Dynamons 7",
-"Battle Through the Heavens","Roller Coaster Life","Theme Park War Master",
-"Paranormal Inc.","Army Tycoon: Idle Base","Counter Attack","Soul Land Reloaded",
-"Fireboy and Watergirl 2: Light Temple","Among Us","Kahoot! Play & Create Quizzes",
-"VEXcode V5","Bid Boss","Boxity.io","Ultimate Plane Upgrade","Blombo.io",
-"Rob a Garden","Tiny Tribes","Mahjongg Solitaire","Openfront",
-"Hidden Objects Online Game","Forest Nothing","Ragdoll Archers","Runespire",
-"Idle Tower Defense","Real War: Not Fake","Piece of Cake","Merge and Bake",
-"Eat Earth","Airplane Flight Pilot Simulator","Rusty Roadtrip","Spider Solitaire",
-"Piles of Mahjong","8 Ball Pool Billiards Multiplayer","SaltySeas.io","Bullet Force",
-"Color Tap","Coloring by Numbers","God Mode City Destroyer","Mergest Kingdom",
-"Word Wipe","Uno Online","Meeland.io","Veck.io","Words of Wonders",
-"Miami Rideout","Mage Tower Idle Defense","Tower Swap","Screw Out: Bolts and Nuts",
-"FrontWars.io","Bunker Empire","Farm Merge Valley","Conquest.io","Hexa Stack",
-"War the Knights","Numicolor","City Chaos Sandbox","Totally Legal Driving",
-"Bloons Tower Defense 4","Dear Travellers","Designville","Merge & Design",
-"Dig A Hole","Hazmob FPS Online Shooter","Wordmeister","Arrows Game",
-"Clean the Moon","Blacktop 3s","8 Ball Billiards Classic","Goods Triple Match 3D",
-"Find The Cow","Hole.io","Hexanaut.io","Space Waves ASMR Relaxing Mini Games",
-"Gin Rummy Mania","Mahjong Connect Legacy","Arrow Slide Puzzle","THE KING",
-"Mansion Tale","Merge Secrets","State Connect","Bring Back the Lake",
-"PolyTrack","All Out Game","Country Life Meadows","Timber Trek","Idle Lumberjack",
-"Build Now GG","Traffic Rider","Nonogram Square","Dirty Planet","Mahjong Online",
-"Leek Factory Tycoon","Destroy Stickman City","Bring It Down Sandbox",
-"Streamer Rise","Tropical Merge","Cars & Trucks For Sale","Raftcraft",
-"Cornerlet","The MachinEGG","Ant Miners","Chest Captain Idle RPG","Miniblox",
-"Crazy Combos","Fairyland Merge & Magic","Nuts Puzzle Sort By Color","Hexa Sort",
-"Supermarket Brawl","Redcoats.io","Stone Grass Mowing Simulator",
-"Leaf Cleanup Simulator","Cubes 2048.io","Crab Cove","Pixel Puzzle","Rocket Fling"
+
+"Rally Racer Dirt","RIVALS","Dandy’s World ALPHA","The Strongest Battlegrounds","99 Nights in the Forest","Avatar World: City Life","World Guessr","Ink Game","Little Alchemy 2","Adopt Me","Gacha Life 2","Brookhaven","bloxd.io","Gacha Club","Blox Fruits","Gacha Life","Rocket Bot Royale","Solitaire Social","Impostor Rescue","Indian Bikes Driving 3D","Rumble Club","Escape Lockdown","Comfy Girl","Smash Karts","Idle Prison Empire Tycoon","Dynamons 7","Battle Through the Heavens","Roller Coaster Life","Theme Park War Master","Paranormal Inc.","Army Tycoon: Idle Base","Counter Attack","Soul Land Reloaded","Fireboy and Watergirl 2: Light Temple","Among Us","Kahoot! Play & Create Quizzes","VEXcode V5","Bid Boss","Boxity.io","Ultimate Plane Upgrade","Blombo.io","Rob a Garden","Tiny Tribes","Mahjongg Solitaire","Openfront","Hidden Objects Online Game","Forest Nothing","Ragdoll Archers","Runespire","Idle Tower Defense","Real War: Not Fake","Piece of Cake","Merge and Bake","Eat Earth","Airplane Flight Pilot Simulator","Rusty Roadtrip","Spider Solitaire","Piles of Mahjong","8 Ball Pool Billiards Multiplayer","SaltySeas.io","Bullet Force","Color Tap","Coloring by Numbers","God Mode City Destroyer","Mergest Kingdom","Word Wipe","Uno Online","Meeland.io","Veck.io","Words of Wonders","Miami Rideout","Mage Tower Idle Defense","Tower Swap","Screw Out: Bolts and Nuts","FrontWars.io","Bunker Empire","Farm Merge Valley","Conquest.io","Hexa Stack","War the Knights","Numicolor","City Chaos Sandbox","Totally Legal Driving","Bloons Tower Defense 4","Dear Travellers","Designville","Merge & Design","Dig A Hole","Hazmob FPS Online Shooter","Wordmeister","Arrows Game","Clean the Moon","Blacktop 3s","8 Ball Billiards Classic","Goods Triple Match 3D","Find The Cow","Hole.io","Hexanaut.io","Space Waves ASMR Relaxing Mini Games","Gin Rummy Mania","Mahjong Connect Legacy","Arrow Slide Puzzle","THE KING","Mansion Tale","Merge Secrets","State Connect","Bring Back the Lake","PolyTrack","All Out Game","Country Life Meadows","Timber Trek","Idle Lumberjack","Build Now GG","Traffic Rider","Nonogram Square","Dirty Planet","Mahjong Online","Leek Factory Tycoon","Destroy Stickman City","Bring It Down Sandbox","Streamer Rise","Tropical Merge","Cars & Trucks For Sale","Raftcraft","Cornerlet","The MachinEGG","Ant Miners","Chest Captain Idle RPG","Miniblox","Crazy Combos","Fairyland Merge & Magic","Nuts Puzzle Sort By Color","Hexa Sort","Supermarket Brawl","Redcoats.io","Stone Grass Mowing Simulator","Leaf Cleanup Simulator","Cubes 2048.io","Crab Cove","Pixel Puzzle","Rocket Fling"
+
 ];
 
-const direct = {
+const direct={
+
 "bloxd.io":"https://bloxd.io/",
+
 "Smash Karts":"https://smashkarts.io/",
+
 "Build Now GG":"https://buildnow.gg/"
+
 };
 
-function category(name){
- const n=name.toLowerCase();
+function category(n){
+
+ n=n.toLowerCase();
+
  if(/roblox|adopt me|brookhaven|blox fruits|rivals|dandy|strongest battlegrounds|99 nights|ink game/.test(n))return "Roblox";
+
  if(/racer|racing|driving|bike|traffic|rideout|polytrack|kart|roadtrip|car|plane|flight/.test(n))return "Racing";
- if(/8 ball|billiard|pool|sports/.test(n))return "Sports";
- if(/\.io|io$|bloxd|openfront|hexanaut|hole.io|among us|veck|saltyseas|meeland|frontwars|redcoats|cubes 2048/.test(n))return "IO";
- if(/mahjong|solitaire|puzzle|word|arrows|color|nonogram|hex|merge|alchemy|uno|guess|hidden objects|numbers|tap|find the cow/.test(n))return "Puzzle";
- if(/tycoon|simulator|simulation|farm|idle|theme park|roller coaster|city life|designville|supermarket|lumberjack|factory|empire|garden|town|build|clean the moon|planet|dig a hole/.test(n))return "Simulation";
- if(/battle|archer|bullet|fps|war|destroy|combat|tower defense|knights|king|counter attack|rocket bot|ragdoll|brawl/.test(n))return "Action";
+
+ if(/8 ball|billiard|pool/.test(n))return "Sports";
+
+ if(/\.io|bloxd|openfront|hexanaut|hole.io|veck|saltyseas|meeland|frontwars|redcoats|cubes 2048/.test(n))return "IO";
+
+ if(/mahjong|solitaire|puzzle|word|arrows|color|nonogram|hex|merge|alchemy|uno|guess|hidden objects|numbers|tap/.test(n))return "Puzzle";
+
+ if(/tycoon|simulator|farm|idle|theme park|roller coaster|city life|designville|supermarket|lumberjack|factory|empire|garden|build/.test(n))return "Simulation";
+
+ if(/battle|archer|bullet|fps|war|destroy|combat|tower defense|knights|counter attack|rocket bot|ragdoll|brawl/.test(n))return "Action";
+
  return "Other";
+
 }
-function emoji(name){
- const c=category(name);
- return {Racing:"🏎️",Action:"⚔️",Roblox:"🎮",Puzzle:"🧩",IO:"🌐",Sports:"🏀",Simulation:"🏗️",Other:"⭐"}[c];
+
+function emoji(n){
+
+ return {Racing:"🏎️",Action:"⚔️",Roblox:"🎮",Puzzle:"🧩",IO:"🌐",Sports:"🏀",Simulation:"🏗️",Other:"⭐"}[category(n)];
+
 }
+
 let active="All";
+
 function render(){
+
  const q=document.getElementById("search").value.toLowerCase();
- const list=titles.filter(name=>(active==="All"||category(name)===active)&&name.toLowerCase().includes(q));
+
+ const list=titles.filter(n=>(active==="All"||category(n)===active)&&n.toLowerCase().includes(q));
+
  document.getElementById("count").textContent=list.length+" games found";
- document.getElementById("games").innerHTML="";
- list.forEach(name=>{
+
+ const grid=document.getElementById("gameGrid");
+
+ grid.innerHTML="";
+
+ list.forEach(n=>{
+
   const card=document.createElement("article");
+
   card.className="game";
+
   const cover=document.createElement("div");
-  cover.className="cover";
-  cover.textContent=emoji(name);
-  const info=document.createElement("div");
-  info.className="info";
-  const title=document.createElement("div");
-  title.className="name";
-  title.textContent=name;
-  const cat=document.createElement("div");
-  cat.className="category";
-  cat.textContent=category(name);
-  const link=document.createElement("a");
-  link.className="play";
-  link.target="_blank";
-  link.rel="noopener";
-  link.href=direct[name]||("https://www.google.com/search?q="+encodeURIComponent(name+" game play"));
-  link.textContent=direct[name]?"PLAY GAME":"FIND GAME";
-  info.append(title,cat,link);
-  card.append(cover,info);
-  document.getElementById("games").append(card);
+
+  cover.className="cover";cover.textContent=emoji(n);
+
+  const info=document.createElement("div");info.className="info";
+
+  const name=document.createElement("div");name.className="name";name.textContent=n;
+
+  const cat=document.createElement("div");cat.className="category";cat.textContent=category(n);
+
+  const link=document.createElement("a");link.className="play";
+
+  link.href=direct[n]||("https://www.google.com/search?q="+encodeURIComponent(n+" game play"));
+
+  link.textContent=direct[n]?"PLAY GAME":"FIND GAME";
+
+  link.target="_blank";link.rel="noopener";
+
+  if(direct[n]){
+
+   link.href="#player";link.removeAttribute("target");
+
+   link.onclick=e=>{e.preventDefault();playGame(n,direct[n]);};
+
+  }
+
+  info.append(name,cat,link);card.append(cover,info);grid.append(card);
+
  });
+
 }
+
+function playGame(name,url){
+
+ document.getElementById("player").style.display="block";
+
+ document.getElementById("playing").textContent="🎮 "+name;
+
+ document.getElementById("gameFrame").src=url;
+
+ document.getElementById("externalGame").href=url;
+
+ document.getElementById("player").scrollIntoView({behavior:"smooth"});
+
+}
+
+function closeGame(){
+
+ document.getElementById("gameFrame").src="about:blank";
+
+ document.getElementById("player").style.display="none";
+
+}
+
 document.getElementById("search").addEventListener("input",render);
+
 document.getElementById("filters").addEventListener("click",e=>{
- if(e.target.tagName!=="BUTTON")return;
+
+ if(!e.target.matches("button"))return;
+
  active=e.target.dataset.cat;
- document.querySelectorAll(".filters button").forEach(b=>b.classList.toggle("active",b===e.target));
+
+ document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===e.target));
+
  render();
+
 });
+
+document.getElementById("nav").addEventListener("click",e=>{
+
+ if(!e.target.dataset.page)return;
+
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b===e.target));
+
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===e.target.dataset.page));
+
+});
+
+function askAI(){
+
+ const input=document.getElementById("question");
+
+ const q=input.value.trim();if(!q)return;
+
+ const chat=document.getElementById("chat");
+
+ const user=document.createElement("div");user.className="message";user.textContent="You: "+q;chat.append(user);
+
+ const a=document.createElement("div");a.className="message";
+
+ const s=q.toLowerCase();
+
+ if(s.includes("racing"))a.textContent="Try Rally Racer Dirt, Traffic Rider, PolyTrack, or Smash Karts!";
+
+ else if(s.includes("roblox"))a.textContent="Try searching Roblox games like Adopt Me, Brookhaven, Blox Fruits, and RIVALS.";
+
+ else if(s.includes("puzzle"))a.textContent="Try Little Alchemy 2, Mahjongg Solitaire, Word Wipe, or Hexa Sort.";
+
+ else if(s.includes("game"))a.textContent="Tell me what kind of game you like: racing, action, puzzle, sports, or simulation!";
+
+ else a.textContent="I'm the built-in demo helper. Ask me for game ideas or try searching the Games tab!";
+
+ chat.append(a);input.value="";chat.scrollTop=chat.scrollHeight;
+
+}
+
+function openWebsite(){
+
+ let u=document.getElementById("webAddress").value.trim();
+
+ if(!u)return;
+
+ if(!/^https?:\/\//i.test(u))u="https://"+u;
+
+ try{const parsed=new URL(u);if(parsed.protocol!=="https:"&&parsed.protocol!=="http:")return;window.open(parsed.href,"_blank","noopener");}catch(e){}
+
+}
+
+function findMovie(){
+
+ const q=document.getElementById("movieSearch").value.trim();
+
+ if(q)window.open("https://www.google.com/search?q="+encodeURIComponent(q+" movie where to watch"),"_blank","noopener");
+
+}
+
 render();
+
 </script>
+
 </body>
+
 </html>
