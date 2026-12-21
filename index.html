@@ -1,395 +1,312 @@
 
-
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>gamesisallineed</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS UNBLOCKED</title>
 
 <style>
-
-*{box-sizing:border-box}
-
-body{
-
- margin:0;background:#080d1c;color:white;
-
- font-family:Arial,sans-serif
-
+* {
+  box-sizing: border-box;
 }
 
-header{
-
- background:#101b35;padding:22px 14px;
-
- text-align:center;border-bottom:1px solid #26375e
-
+body {
+  margin: 0;
+  background: #090b16;
+  color: white;
+  font-family: Arial, sans-serif;
 }
 
-.logo{font-size:28px;font-weight:900;color:#54d7ff}
-
-header p{color:#a9b9d7}
-
-nav{
-
- display:flex;justify-content:center;gap:10px;
-
- padding:14px;flex-wrap:wrap
-
+header {
+  background: #141a2d;
+  padding: 20px;
+  border-bottom: 2px solid #813cff;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
 }
 
-button{
-
- background:#176ca8;color:white;border:0;
-
- border-radius:9px;padding:12px 18px;
-
- font-weight:bold;cursor:pointer
-
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #a879ff;
 }
 
-button:hover{background:#2698dc}
-
-main{max-width:1100px;margin:auto;padding:14px}
-
-input{
-
- width:100%;padding:15px;border-radius:10px;
-
- border:1px solid #34466d;background:#111d35;
-
- color:white;font-size:16px;margin:12px 0
-
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 8px;
 }
 
-.games{
-
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-
- gap:13px
-
+.hero {
+  text-align: center;
+  padding: 55px 15px;
+  background: linear-gradient(135deg,#17133b,#102c45);
 }
 
-.card{
-
- background:#121e38;border:1px solid #26375e;
-
- border-radius:13px;overflow:hidden
-
+.hero h1 {
+  font-size: 42px;
 }
 
-.cover{
-
- height:125px;display:flex;align-items:center;
-
- justify-content:center;text-align:center;
-
- padding:10px;font-size:22px;font-weight:bold;
-
- background:linear-gradient(135deg,#123b65,#542b85)
-
+.hero span {
+  color: #30d9ff;
 }
 
-.card h3{font-size:15px;margin:12px}
-
-.card button{width:calc(100% - 24px);margin:0 12px 12px}
-
-#player{
-
- display:none;background:#111d35;padding:14px;
-
- border-radius:13px;margin:15px 0
-
+.search {
+  width: 90%;
+  max-width: 500px;
+  padding: 15px;
+  border: 2px solid #914dff;
+  border-radius: 12px;
+  background: #101629;
+  color: white;
+  font-size: 16px;
 }
 
-#screen{
-
- width:100%;height:65vh;min-height:300px;
-
- border:0;border-radius:10px;background:#000
-
+section {
+  padding: 25px;
 }
 
-.small{font-size:13px;color:#a9b9d7}
-
-@media(min-width:700px){
-
- .games{grid-template-columns:repeat(4,minmax(0,1fr))}
-
+h2 {
+  color: #a879ff;
 }
 
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
+  gap: 15px;
+}
+
+.card {
+  background: #171e33;
+  border: 1px solid #303c5b;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  transition: .2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #a879ff;
+}
+
+.card h3 {
+  margin: 10px 0;
+}
+
+button {
+  background: #873fff;
+  color: white;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #a879ff;
+}
+
+a.button {
+  display: inline-block;
+  background: #873fff;
+  color: white;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  color: #999;
+  background: #111728;
+}
+
+.hidden {
+  display: none;
+}
 </style>
-
 </head>
 
 <body>
 
 <header>
-
- <div class="logo">🎮 gamesisallineed</div>
-
- <p>All your games in one place.</p>
-
+  <div class="logo">NEXUS+</div>
+  <nav>
+    <a href="#games">Games</a>
+    <a href="#ai">AI</a>
+    <a href="#movies">Movies</a>
+    <a href="#social">Social</a>
+  </nav>
 </header>
 
-<nav>
+<div class="hero">
+  <h1>NEXUS <span>UNBLOCKED</span></h1>
+  <p>Your gaming and entertainment hub</p>
 
- <button onclick="showLibrary()">GAMES</button>
+  <input
+    class="search"
+    id="search"
+    placeholder="Search games and websites..."
+  >
+</div>
 
- <button onclick="closePlayer()">CLOSE GAME</button>
+<section id="games">
+<h2>🎮 Games</h2>
 
-</nav>
+<div class="grid searchable">
 
-<main>
+<div class="card">
+<h3>🐍 Snake</h3>
+<p>Classic arcade game</p>
+<a class="button" href="https://playsnake.org/">Play</a>
+</div>
 
- <section id="library">
+<div class="card">
+<h3>🧱 Roblox</h3>
+<p>Explore Roblox games</p>
+<a class="button" href="https://www.roblox.com/">Play</a>
+</div>
 
-  <h2>Game Library</h2>
+<div class="card">
+<h3>🔢 2048</h3>
+<p>Number puzzle game</p>
+<a class="button" href="https://play2048.co/">Play</a>
+</div>
 
-  <input id="search" placeholder="🔎 Search games..." oninput="renderGames()">
+<div class="card">
+<h3>♟️ Chess</h3>
+<p>Strategy game</p>
+<a class="button" href="https://www.chess.com/play">Play</a>
+</div>
 
-  <div class="games" id="games"></div>
+<div class="card">
+<h3>🕹️ Itch Games</h3>
+<p>Indie browser games</p>
+<a class="button" href="https://itch.io/games">Explore</a>
+</div>
 
- </section>
+</div>
+</section>
 
- <section id="player">
+<section id="ai">
+<h2>🤖 AI TOOLS</h2>
 
-  <h2 id="gameName">Game Player</h2>
+<div class="grid searchable">
 
-  <p class="small">Playing an authorized game embed.</p>
+<div class="card">
+<h3>ChatGPT</h3>
+<a class="button" href="https://chatgpt.com/">Open</a>
+</div>
 
-  <button onclick="fullscreen()">FULL SCREEN</button>
+<div class="card">
+<h3>Gemini</h3>
+<a class="button" href="https://gemini.google.com/">Open</a>
+</div>
 
-  <div style="margin-top:12px">
+<div class="card">
+<h3>Claude</h3>
+<a class="button" href="https://claude.ai/">Open</a>
+</div>
 
-   <iframe id="screen"
+<div class="card">
+<h3>Copilot</h3>
+<a class="button" href="https://copilot.microsoft.com/">Open</a>
+</div>
 
-    allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write"
+</div>
+</section>
 
-    allowfullscreen
+<section id="movies">
+<h2>🍿 MOVIES</h2>
 
-    referrerpolicy="strict-origin-when-cross-origin">
+<div class="grid searchable">
 
-   </iframe>
+<div class="card">
+<h3>Netflix</h3>
+<a class="button" href="https://netflix.com/">Open</a>
+</div>
 
-  </div>
+<div class="card">
+<h3>Tubi</h3>
+<a class="button" href="https://tubitv.com/">Open</a>
+</div>
 
-  <p id="message" class="small">
+<div class="card">
+<h3>Disney+</h3>
+<a class="button" href="https://disneyplus.com/">Open</a>
+</div>
 
-   Add this game's authorized embed URL to the game list to play it here.
+<div class="card">
+<h3>JustWatch</h3>
+<a class="button" href="https://justwatch.com/">Find Movies</a>
+</div>
 
-  </p>
+</div>
+</section>
 
- </section>
+<section id="social">
+<h2>🌐 SOCIAL MEDIA</h2>
 
-</main>
+<div class="grid searchable">
+
+<div class="card">
+<h3>TikTok</h3>
+<a class="button" href="https://tiktok.com/">Open</a>
+</div>
+
+<div class="card">
+<h3>YouTube</h3>
+<a class="button" href="https://youtube.com/">Open</a>
+</div>
+
+<div class="card">
+<h3>Spotify</h3>
+<a class="button" href="https://open.spotify.com/">Open</a>
+</div>
+
+<div class="card">
+<h3>Discord</h3>
+<a class="button" href="https://discord.com/">Open</a>
+</div>
+
+</div>
+</section>
+
+<section>
+<h2>🔐 Safe browsing</h2>
+<div class="card">
+<p>Privacy guides and safe browsing resources.</p>
+<a class="button" href="https://safety.google/">Explore safety tools</a>
+</div>
+</section>
+
+<footer>
+NEXUS UNBLOCKED © 2026
+<br>
+Gaming • Entertainment • AI
+</footer>
 
 <script>
-
-const games = [
-
-"Rally Racer Dirt","RIVALS","Dandy’s World ALPHA",
-
-"The Strongest Battlegrounds","99 Nights in the Forest",
-
-"Avatar World: City Life","World Guessr","Ink Game",
-
-"Little Alchemy 2","Adopt Me","Gacha Life 2","Brookhaven",
-
-"bloxd.io","Gacha Club","Blox Fruits","Gacha Life",
-
-"Rocket Bot Royale","Solitaire Social","Impostor Rescue",
-
-"Indian Bikes Driving 3D","Rumble Club","Escape Lockdown",
-
-"Comfy Girl","Smash Karts","Idle Prison Empire Tycoon",
-
-"Dynamons 7","Battle Through the Heavens","Roller Coaster Life",
-
-"Theme Park War Master","Paranormal Inc.","Army Tycoon: Idle Base",
-
-"Counter Attack","Soul Land Reloaded","Fireboy and Watergirl 2: Light Temple",
-
-"Among Us","Kahoot! Play & Create Quizzes","VEXcode V5",
-
-"Bid Boss","Boxity.io","Ultimate Plane Upgrade","Blombo.io",
-
-"Rob a Garden","Tiny Tribes","Mahjongg Solitaire","Openfront",
-
-"Hidden Objects Online Game","Forest Nothing","Ragdoll Archers",
-
-"Runespire","Idle Tower Defense","Real War: Not Fake",
-
-"Piece of Cake","Merge and Bake","Eat Earth","Airplane Flight Pilot Simulator",
-
-"Rusty Roadtrip","Spider Solitaire","Piles of Mahjong",
-
-"8 Ball Pool Billiards Multiplayer","SaltySeas.io","Bullet Force",
-
-"Color Tap","Coloring by Numbers","God Mode City Destroyer",
-
-"Mergest Kingdom","Word Wipe","Uno Online","Meeland.io",
-
-"Veck.io","Words of Wonders","Miami Rideout","Mage Tower Idle Defense",
-
-"Tower Swap","Screw Out: Bolts and Nuts","FrontWars.io",
-
-"Bunker Empire","Farm Merge Valley","Conquest.io","Hexa Stack",
-
-"War the Knights","Numicolor","City Chaos Sandbox",
-
-"Totally Legal Driving","Bloons Tower Defense 4","Dear Travellers",
-
-"Designville","Merge & Design","Dig A Hole","Hazmob FPS Online Shooter",
-
-"Wordmeister","Arrows Game","Clean the Moon","Blacktop 3s",
-
-"8 Ball Billiards Classic","Goods Triple Match 3D","Find The Cow",
-
-"Hole.io","Hexanaut.io","Space Waves ASMR Relaxing Mini Games",
-
-"Gin Rummy Mania","Mahjong Connect Legacy","Arrow Slide Puzzle",
-
-"THE KING","Mansion Tale","Merge Secrets","State Connect",
-
-"Smash Karts","Bring Back the Lake","PolyTrack","All Out Game",
-
-"Country Life Meadows","Timber Trek","Idle Lumberjack","Build Now GG",
-
-"Traffic Rider","Nonogram Square","Dirty Planet","Mahjong Online",
-
-"Leek Factory Tycoon","Destroy Stickman City","Bring It Down Sandbox",
-
-"Streamer Rise","Tropical Merge","Cars & Trucks For Sale","Raftcraft",
-
-"Cornerlet","The MachinEGG","Ant Miners","Chest Captain Idle RPG",
-
-"Miniblox","Crazy Combos","Fairyland Merge & Magic",
-
-"Nuts Puzzle Sort By Color","Hexa Sort","Supermarket Brawl",
-
-"Redcoats.io","Stone Grass Mowing Simulator",
-
-"Leaf Cleanup Simulator","Cubes 2048.io","Crab Cove",
-
-"Pixel Puzzle","Rocket Fling"
-
-];
-
-// Add creator-provided authorized embed URLs here.
-
-// Example: "Game name": "https://approved-game-embed.example/"
-
-const embeds = {
-
-};
-
-function emoji(name){
-
- if(/racer|car|bike|plane|driving/i.test(name))return "🏎️";
-
- if(/gacha|avatar|adopt|girl/i.test(name))return "🌈";
-
- if(/battle|war|rivals|fps|blox/i.test(name))return "⚔️";
-
- if(/mahjong|solitaire|puzzle|word/i.test(name))return "🧩";
-
- if(/farm|garden|merge|tycoon/i.test(name))return "🌳";
-
- return "🎮";
-
-}
-
-function renderGames(){
-
- const q=document.getElementById("search").value.toLowerCase();
-
- document.getElementById("games").innerHTML=
-
- games.filter(g=>g.toLowerCase().includes(q))
-
- .map(g=>`
-
- <div class="card">
-
-  <div class="cover">${emoji(g)}<br>${g}</div>
-
-  <h3>${g}</h3>
-
-  <button onclick="playGame(${JSON.stringify(g).replace(/</g,"\\u003c")})">
-
-   PLAY GAME
-
-  </button>
-
- </div>`).join("");
-
-}
-
-function playGame(name){
-
- document.getElementById("player").style.display="block";
-
- document.getElementById("gameName").textContent=name;
-
- document.getElementById("message").textContent="";
-
- const url=embeds[name];
-
- const frame=document.getElementById("screen");
-
- if(url){
-
-  frame.src=url;
-
- }else{
-
-  frame.src="about:blank";
-
-  document.getElementById("message").textContent=
-
-   "The authorized embed link for "+name+
-
-   " has not been added yet.";
-
- }
-
- document.getElementById("player").scrollIntoView({behavior:"smooth"});
-
-}
-
-function fullscreen(){
-
- const frame=document.getElementById("screen");
-
- if(frame.requestFullscreen)frame.requestFullscreen();
-
-}
-
-function closePlayer(){
-
- document.getElementById("screen").src="about:blank";
-
- document.getElementById("player").style.display="none";
-
-}
-
-function showLibrary(){
-
- document.getElementById("library").scrollIntoView({behavior:"smooth"});
-
-}
-
-renderGames();
-
+const search = document.getElementById("search");
+
+search.addEventListener("input", function() {
+  const query = this.value.toLowerCase();
+
+  document.querySelectorAll(".searchable .card")
+    .forEach(card => {
+      card.classList.toggle(
+        "hidden",
+        !card.innerText.toLowerCase().includes(query)
+      );
+    });
+});
 </script>
 
 </body>
-
 </html>
+A
